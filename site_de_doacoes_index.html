@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Doações — Ajude a comprar um PC para estudos</title>
+  <meta name="description" content="Ajude a comprar um PC para estudos. Doações rápidas por PayPal ou Pix." />
+  <style>
+    :root{--accent:#0b74de;--bg:#f6f8fb;--card:#ffffff;--muted:#666}
+    *{box-sizing:border-box}
+    body{font-family:Inter,system-ui,Arial,sans-serif;margin:0;background:var(--bg);color:#111}
+    .container{max-width:920px;margin:48px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#2bb673);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px}
+    h1{margin:0;font-size:24px}
+    p.lead{color:var(--muted);margin-top:8px}
+
+    .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:22px}
+    @media(min-width:780px){.grid{grid-template-columns:1fr 360px}}
+
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(12,18,30,0.06)}
+    .goal{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .progress{background:#eef5ff;border-radius:999px;height:12px;overflow:hidden;margin-top:12px}
+    .progress > i{display:block;height:100%;width:40%;background:linear-gradient(90deg,var(--accent),#34c3a2)}
+
+    .donation-options{display:flex;flex-direction:column;gap:12px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:var(--accent);color:#fff}
+    .btn-outline{background:transparent;border:1px solid #ddd}
+
+    .small{font-size:14px;color:var(--muted)}
+
+    .pix-qr{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center}
+    .qr-img{width:120px;height:120px;background:#f0f2f5;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#999}
+
+    footer{margin-top:24px;text-align:center;color:var(--muted);font-size:13px}
+
+    .copy-notice{font-size:13px;color:#0b74de;cursor:pointer}
+
+    .share{display:flex;gap:8px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">DC</div>
+      <div>
+        <h1>Ajude a comprar um PC para estudos</h1>
+        <p class="lead">Estou arrecadando para comprar um computador que vou usar exclusivamente para estudar programação e cursos online. Qualquer valor ajuda 🎓</p>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="goal">
+          <div>
+            <strong>Meta:</strong>
+            <div class="small">R$ 3.500,00</div>
+          </div>
+          <div style="text-align:right">
+            <strong>Arrecadado:</strong>
+            <div class="small">R$ 1.400,00</div>
+          </div>
+        </div>
+
+        <div class="progress" aria-hidden="true"><i></i></div>
+        <p class="small" style="margin-top:8px">Meta registrada: <strong>R$ 3.500</strong>. Atualize os valores no código quando quiser.</p>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid #eee" />
+
+        <h3 style="margin:0 0 8px 0">Como doar</h3>
+        <div class="donation-options">
+          <!-- PayPal button (link) -->
+          <a id="paypalBtn" class="btn btn-primary" href="#" target="_blank" rel="noopener">Doar com PayPal</a>
+
+          <!-- PIX -->
+          <div class="card" style="padding:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <div>
+                <strong>PIX (Chave)</strong>
+                <div class="small">Chave: <span id="pixKey">seu-email@exemplo.com</span></div>
+              </div>
+              <div class="copy-notice" id="copyPix">Copiar chave</div>
+            </div>
+
+            <div style="margin-top:12px" class="pix-qr">
+              <div class="qr-img" id="qrImg">QR</div>
+              <div>
+                <p class="small">Se preferir, escaneie o QR code. Substitua a imagem em <code>assets/qr.png</code> ou gere dinamicamente usando o seu banco.</p>
+                <div style="margin-top:8px">
+                  <button class="btn btn-outline" id="downloadRecibo">Quero recibo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transferência (opcional) -->
+          <div style="border-radius:10px;padding:12px;border:1px solid #eee">
+            <strong>Transferência</strong>
+            <div class="small" style="margin-top:6px">Banco: — | Agência: — | Conta: — (Atualize os dados no código)</div>
+          </div>
+        </div>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid #eee" />
+        <p class="small">Precisa de ajuda para configurar PayPal ou gerar o QR do Pix? Posso te orientar.</p>
+      </section>
+
+      <aside class="card">
+        <h3 style="margin-top:0">Sobre o projeto</h3>
+        <p class="small">Vou usar o computador para: estudos, cursos online, desenvolvimento e testes. Vou publicar atualizações de uso e prestar contas das doações quando o objetivo for alcançado.</p>
+
+        <div style="margin-top:12px">
+          <strong>Compartilhe</strong>
+          <div class="share" style="margin-top:8px">
+            <a class="btn btn-outline" href="#" id="shareWhats">WhatsApp</a>
+            <a class="btn btn-outline" href="#" id="shareLink">Copiar link</a>
+          </div>
+        </div>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid #eee" />
+        <p class="small">Transparência: mantenha comprovantes e publique um post com fotos do PC quando comprar.</p>
+      </aside>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Arrecadações — Projeto pessoal</div>
+    </footer>
+  </div>
+
+  <script>
+    // Valores e links que você deve alterar antes de publicar
+    const CONFIG = {
+      paypalLink: 'https://www.paypal.com/donate?hosted_button_id=SEU_BUTTON_ID',
+      pixKey: 'seu-email@exemplo.com',
+      qrPlaceholder: '', // url para qr se tiver
+      siteLink: location.href
+    }
+
+    // Aplicando config na página
+    document.getElementById('paypalBtn').href = CONFIG.paypalLink;
+    document.getElementById('pixKey').textContent = CONFIG.pixKey;
+    if(CONFIG.qrPlaceholder){
+      const qr = document.getElementById('qrImg');
+      qr.style.backgroundImage = `url(${CONFIG.qrPlaceholder})`;
+      qr.style.backgroundSize = 'cover';
+      qr.textContent = '';
+    }
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Copiar chave PIX
+    document.getElementById('copyPix').addEventListener('click', ()=>{
+      navigator.clipboard.writeText(CONFIG.pixKey).then(()=>{
+        alert('Chave PIX copiada!');
+      }).catch(()=>alert('Não foi possível copiar.'));
+    });
+
+    // Compartilhar link (WhatsApp)
+    document.getElementById('shareWhats').addEventListener('click',(e)=>{
+      e.preventDefault();
+      const text = encodeURIComponent('Estou arrecadando para comprar um PC para estudos. Doe pelo link: '+CONFIG.siteLink);
+      window.open('https://wa.me/?text='+text,'_blank');
+    });
+
+    document.getElementById('shareLink').addEventListener('click',(e)=>{
+      e.preventDefault();
+      navigator.clipboard.writeText(CONFIG.siteLink).then(()=>alert('Link copiado!'));
+    });
+
+    // Botão recibo (simples) — só mostra um prompt para receber e-mail
+    document.getElementById('downloadRecibo').addEventListener('click', ()=>{
+      const email = prompt('Digite seu e-mail para receber o recibo:');
+      if(email) alert('Obrigado! Em breve enviarei o recibo para: ' + email + ' (simulado).');
+    });
+  </script>
+</body>
+</html>
